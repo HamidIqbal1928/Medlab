@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>LabPro | Medical SaaS Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#1e3b8a",
+                        "accent": "#0d9488",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#121620",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    document.addEventListener('DOMContentLoaded', function() {
+    const menuBtn = document.getElementById('mobile-menu-button');
+    const sidebar = document.querySelector('aside');
+    
+    // Create overlay element
+    const overlay = document.createElement('div');
+    overlay.className = 'sidebar-overlay';
+    document.body.appendChild(overlay);
+
+    function toggleMenu() {
+        sidebar.classList.toggle('active');
+        overlay.classList.toggle('active');
+    }
+
+    // Toggle on button click
+    menuBtn.addEventListener('click', toggleMenu);
+
+    // Close when clicking outside (on overlay)
+    overlay.addEventListener('click', toggleMenu);
+});
+    </script>
+    <style>
+@media (max-width: 1024px) {
+    /* Sidebar initial state for mobile */
+    aside {
+        position: fixed;
+        left: -100%; /* Hidden by default */
+        top: 0;
+        bottom: 0;
+        z-index: 50;
+        transition: left 0.3s ease-in-out;
+        box-shadow: 10px 0 15px -3px rgba(0, 0, 0, 0.1);
+    }
+
+    /* When menu is open */
+    aside.active {
+        left: 0;
+    }
+
+    /* Overlay background when menu is open */
+    .sidebar-overlay {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.5);
+        z-index: 40;
+    }
+    
+    .sidebar-overlay.active {
+        display: block;
+    }
+}
+</style>
+    
+</head>
+<body class="font-display bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 min-h-screen">
+<div class="flex h-screen overflow-hidden">
+<!-- Sidebar -->
+<aside class="w-64 flex flex-col border-r border-slate-200 bg-white dark:bg-slate-900 shrink-0">
+<div class="p-6 flex items-center gap-3"><div class="w-10 h-10 bg-[#1e3b8a] rounded-lg flex items-center justify-center text-white">
+<span class="material-symbols-outlined text-2xl">biotech</span>
+</div>
+<div>
+<h1 class="text-lg font-bold text-slate-900 dark:text-slate-100 leading-none">MedLab</h1>
+<p class="text-[10px] text-slate-500 dark:text-slate-400 mt-1 uppercase tracking-wider">SaaS Solutions</p>
+</div></div>
+<nav class="flex-1 px-4 py-4 space-y-1"><a class="flex items-center gap-3 px-4 py-3 rounded-lg bg-slate-100 text-slate-900 font-semibold rounded-lg bg-[#e0e7ff] text-[#1e3b8a]" href="/index.html">
+<span class="material-symbols-outlined text-xl">dashboard</span>
+<span class="text-sm">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-50 transition-colors" href="/patient.html">
+<span class="material-symbols-outlined text-xl">group</span>
+<span class="text-sm">Patients</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-50 transition-colors" href="/test.html">
+<span class="material-symbols-outlined text-xl">experiment</span>
+<span class="text-sm">Tests</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-50 transition-colors" href="/Report.html">
+<span class="material-symbols-outlined text-xl">description</span>
+<span class="text-sm">Reports</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-50 transition-colors" href="/Inventory.html">
+<span class="material-symbols-outlined text-xl">inventory_2</span>
+<span class="text-sm">Inventory</span>
+</a></nav>
+<div class="mt-auto p-4 border-t border-primary/10">
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl text-slate-600 dark:text-slate-400 hover:bg-primary/5 transition-colors mb-1" href="/setting.html">
+<span class="material-symbols-outlined">settings</span>
+<span>Settings</span>
+</a>
+<div class="flex items-center gap-3 px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-800">
+<div class="w-10 h-10 rounded-full bg-slate-300 dark:bg-slate-700 overflow-hidden shrink-0 border border-primary/20">
+<img alt="Admin Profile" class="w-full h-full object-cover" data-alt="Portrait of a medical administrator" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD4jNsW_sCvJsl8jWA9r0xq-4ZMj99bwFN2aKWSI1x85wgVeMw54XV1Xjz32dN9_a_pN3OeWe8ewpCgH-Kvh9F8mlgNjfGKJHv7xe7Zk10-TDxBBGAM9YIboGHnL2TB-N1MaRaMjzqZ0_j4qK4qEaCaO0jbb8lqJvO30DohMf0W-MSZ2smxSGefZ0QanduhAfZTZkc4957X7hnapWMAEbzuToD4npjRhOqgSuBkOAe3tNA5RqH5FmcURwd7BxuyKnUaI6eR5-FtA3I"/>
+</div>
+<div class="min-w-0">
+<p class="text-sm font-semibold truncate">Dr. Sarah Smith</p>
+<p class="text-xs text-slate-500 truncate">Lab Administrator</p>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="flex-1 overflow-y-auto">
+<!-- Header -->
+<header class="h-16 flex items-center justify-between px-8 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md sticky top-0 z-10 border-b border-primary/5">
+    <button id="mobile-menu-button" class="lg:hidden p-2 text-slate-600 dark:text-slate-400">
+    <span class="material-symbols-outlined">menu</span>
+</button>
+<div class="flex items-center gap-4 flex-1 max-w-xl">
+<div class="relative w-full">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-lg">search</span>
+<input class="w-full pl-10 pr-4 py-2 bg-slate-100 dark:bg-slate-800 border-none rounded-lg focus:ring-2 focus:ring-primary/50 text-sm" placeholder="Search patients, reports or tests..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="relative p-2 text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-accent rounded-full border-2 border-white dark:border-slate-900"></span>
+</button>
+<button class="p-2 text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg">
+<span class="material-symbols-outlined">chat_bubble</span>
+</button>
+</div>
+</header>
+<div class="p-8 max-w-[1400px] mx-auto space-y-8">
+<!-- Welcome -->
+<div class="flex flex-col gap-1">
+<h2 class="text-3xl font-black text-slate-900 dark:text-slate-100 tracking-tight">Dashboard Overview</h2>
+<p class="text-slate-500">Welcome back, Sarah. Here is the daily summary for Lab-Central A1.</p>
+</div>
+<!-- Stats Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+<div class="bg-white dark:bg-slate-900 p-6 rounded-2xl shadow-sm border border-primary/5 flex flex-col gap-4">
+<div class="flex items-center justify-between">
+<div class="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">group</span>
+</div>
+<span class="text-emerald-500 text-sm font-bold bg-emerald-50 px-2 py-1 rounded-md">+12%</span>
+</div>
+<div>
+<p class="text-sm font-medium text-slate-500">Total Patients</p>
+<p class="text-2xl font-bold">12,840</p>
+</div>
+</div>
+<div class="bg-white dark:bg-slate-900 p-6 rounded-2xl shadow-sm border border-primary/5 flex flex-col gap-4">
+<div class="flex items-center justify-between">
+<div class="w-12 h-12 bg-amber-500/10 rounded-xl flex items-center justify-center text-amber-600">
+<span class="material-symbols-outlined">pending_actions</span>
+</div>
+<span class="text-amber-600 text-sm font-bold bg-amber-50 px-2 py-1 rounded-md">142</span>
+</div>
+<div>
+<p class="text-sm font-medium text-slate-500">Pending Reports</p>
+<p class="text-2xl font-bold">142</p>
+</div>
+</div>
+<div class="bg-white dark:bg-slate-900 p-6 rounded-2xl shadow-sm border border-primary/5 flex flex-col gap-4">
+<div class="flex items-center justify-between">
+<div class="w-12 h-12 bg-accent/10 rounded-xl flex items-center justify-center text-accent">
+<span class="material-symbols-outlined">task_alt</span>
+</div>
+<span class="text-emerald-500 text-sm font-bold bg-emerald-50 px-2 py-1 rounded-md">+18%</span>
+</div>
+<div>
+<p class="text-sm font-medium text-slate-500">Completed Tests</p>
+<p class="text-2xl font-bold">8,230</p>
+</div>
+</div>
+<div class="bg-white dark:bg-slate-900 p-6 rounded-2xl shadow-sm border border-primary/5 flex flex-col gap-4">
+<div class="flex items-center justify-between">
+<div class="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">account_balance_wallet</span>
+</div>
+<span class="text-rose-500 text-sm font-bold bg-rose-50 px-2 py-1 rounded-md">-2%</span>
+</div>
+<div>
+<p class="text-sm font-medium text-slate-500">Total Revenue</p>
+<p class="text-2xl font-bold">$42,500</p>
+</div>
+</div>
+</div>
+<!-- Chart Section -->
+<div class="bg-white dark:bg-slate-900 p-8 rounded-2xl shadow-sm border border-primary/5">
+<div class="flex items-center justify-between mb-8">
+<div>
+<h3 class="text-xl font-bold">Report Volume Over Time</h3>
+<p class="text-sm text-slate-500">System throughput for the current week</p>
+</div>
+<div class="flex gap-2">
+<button class="px-4 py-2 bg-slate-100 dark:bg-slate-800 rounded-lg text-sm font-medium">Weekly</button>
+<button class="px-4 py-2 text-slate-500 text-sm font-medium">Monthly</button>
+</div>
+</div>
+<div class="h-[300px] w-full flex flex-col justify-end">
+<div class="flex flex-1 items-end gap-2 px-2">
+<!-- Simulated Chart -->
+<div class="flex-1 bg-primary/10 rounded-t-lg relative group h-[60%]">
+<div class="absolute bottom-full mb-2 left-1/2 -translate-x-1/2 bg-slate-900 text-white text-[10px] px-2 py-1 rounded hidden group-hover:block">320</div>
+</div>
+<div class="flex-1 bg-primary/20 rounded-t-lg relative group h-[45%]"></div>
+<div class="flex-1 bg-primary/30 rounded-t-lg relative group h-[75%]"></div>
+<div class="flex-1 bg-accent rounded-t-lg relative group h-[95%]">
+<div class="absolute bottom-full mb-2 left-1/2 -translate-x-1/2 bg-slate-900 text-white text-[10px] px-2 py-1 rounded hidden group-hover:block">512</div>
+</div>
+<div class="flex-1 bg-primary/30 rounded-t-lg relative group h-[65%]"></div>
+<div class="flex-1 bg-primary/10 rounded-t-lg relative group h-[40%]"></div>
+<div class="flex-1 bg-primary/5 rounded-t-lg relative group h-[30%]"></div>
+</div>
+<div class="flex justify-between mt-4 px-2 text-xs font-medium text-slate-400">
+<span>Mon</span>
+<span>Tue</span>
+<span>Wed</span>
+<span>Thu</span>
+<span>Fri</span>
+<span>Sat</span>
+<span>Sun</span>
+</div>
+</div>
+</div>
+<!-- Table Section -->
+<div class="bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-primary/5 overflow-hidden">
+<div class="p-6 border-b border-primary/5 flex items-center justify-between">
+<h3 class="text-lg font-bold">Recent Activity</h3>
+<button class="text-primary text-sm font-semibold hover:underline">View All Reports</button>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead>
+<tr class="bg-slate-50 dark:bg-slate-800/50 text-slate-500 text-xs uppercase tracking-wider">
+<th class="px-6 py-4 font-semibold">Patient Name</th>
+<th class="px-6 py-4 font-semibold">Test Type</th>
+<th class="px-6 py-4 font-semibold">Assigned Dr.</th>
+<th class="px-6 py-4 font-semibold">Status</th>
+<th class="px-6 py-4 font-semibold text-right">Date</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-primary/5 text-sm">
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">
+<td class="px-6 py-4 font-medium">James Wilson</td>
+<td class="px-6 py-4">Blood Glucose Level</td>
+<td class="px-6 py-4">Dr. Emily Stone</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-700">
+                                        Completed
+                                    </span>
+</td>
+<td class="px-6 py-4 text-right text-slate-500">Oct 24, 2023</td>
+</tr>
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">
+<td class="px-6 py-4 font-medium">Linda Chen</td>
+<td class="px-6 py-4">Lipid Profile</td>
+<td class="px-6 py-4">Dr. Robert Fox</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-100 text-amber-700">
+                                        Processing
+                                    </span>
+</td>
+<td class="px-6 py-4 text-right text-slate-500">Oct 24, 2023</td>
+</tr>
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">
+<td class="px-6 py-4 font-medium">Michael Ross</td>
+<td class="px-6 py-4">Urinalysis</td>
+<td class="px-6 py-4">Dr. Sarah Smith</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-600">
+                                        Pending
+                                    </span>
+</td>
+<td class="px-6 py-4 text-right text-slate-500">Oct 23, 2023</td>
+</tr>
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">
+<td class="px-6 py-4 font-medium">Sophia Garcia</td>
+<td class="px-6 py-4">Hormone Panel</td>
+<td class="px-6 py-4">Dr. Emily Stone</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-700">
+                                        Completed
+                                    </span>
+</td>
+<td class="px-6 py-4 text-right text-slate-500">Oct 23, 2023</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

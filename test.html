@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#1e3b8a",
+              "accent": "#14b8a6",
+              "background-light": "#f6f6f8",
+              "background-dark": "#121620",
+            },
+            fontFamily: {
+              "display": ["Inter", "sans-serif"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+      document.addEventListener('DOMContentLoaded', function() {
+    const menuBtn = document.getElementById('mobile-menu-button');
+    const sidebar = document.querySelector('aside');
+    
+    // Create overlay element
+    const overlay = document.createElement('div');
+    overlay.className = 'sidebar-overlay';
+    document.body.appendChild(overlay);
+
+    function toggleMenu() {
+        sidebar.classList.toggle('active');
+        overlay.classList.toggle('active');
+    }
+
+    // Toggle on button click
+    menuBtn.addEventListener('click', toggleMenu);
+
+    // Close when clicking outside (on overlay)
+    overlay.addEventListener('click', toggleMenu);
+});
+    </script>
+    <style>
+@media (max-width: 1024px) {
+    /* Sidebar initial state for mobile */
+    aside {
+        position: fixed;
+        left: -100%; /* Hidden by default */
+        top: 0;
+        bottom: 0;
+        z-index: 50;
+        transition: left 0.3s ease-in-out;
+        box-shadow: 10px 0 15px -3px rgba(0, 0, 0, 0.1);
+    }
+
+    /* When menu is open */
+    aside.active {
+        left: 0;
+    }
+
+    /* Overlay background when menu is open */
+    .sidebar-overlay {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.5);
+        z-index: 40;
+    }
+    
+    .sidebar-overlay.active {
+        display: block;
+    }
+}
+</style>
+<title>Tests Database - MedLab</title>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100">
+<div class="flex h-screen overflow-hidden">
+<!-- Sidebar Navigation -->
+<aside class="w-64 flex flex-col border-r border-slate-200 dark:border-slate-800 bg-white dark:bg-background-dark h-full">
+<div class="p-6 flex flex-col h-full">
+<!-- Branding -->
+<div class="flex items-center gap-3 mb-8"><div class="bg-primary rounded-lg p-2 text-white shadow-lg shadow-primary/20">
+<span class="material-symbols-outlined text-2xl">science</span>
+</div>
+<div class="flex flex-col">
+<h1 class="text-slate-900 dark:text-white text-base font-bold leading-none tracking-tight">MedLab</h1>
+<p class="text-slate-500 dark:text-slate-400 text-[10px] font-medium mt-1">SaaS Solutions</p>
+</div></div>
+<!-- Navigation Links -->
+<nav class="flex-1 flex flex-col gap-1"><a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" href="/index.html">
+<span class="material-symbols-outlined text-xl">dashboard</span>
+<span class="text-sm font-medium">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" href="/patient.html">
+<span class="material-symbols-outlined text-xl">group</span>
+<span class="text-sm font-medium">Patients</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg bg-primary/10 text-primary transition-colors" href="/test.html">
+<span class="material-symbols-outlined text-xl">biotech</span>
+<span class="text-sm font-bold">Tests</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" href="/Report.html">
+<span class="material-symbols-outlined text-xl">description</span>
+<span class="text-sm font-medium">Reports</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" href="/Inventory.html">
+<span class="material-symbols-outlined text-xl font-variation-fill">inventory_2</span>
+<span class="text-sm font-medium">Inventory</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors mt-auto mb-4" href="/setting.html">
+<span class="material-symbols-outlined text-xl">settings</span>
+<span class="text-sm font-medium">Settings</span>
+</a></nav>
+<!-- Profile Section -->
+<div class="mt-auto">
+<div class="bg-slate-50 dark:bg-slate-800/50 rounded-xl p-4 flex items-center gap-3">
+<div class="h-10 w-10 rounded-full bg-primary/20 flex items-center justify-center text-primary font-bold text-sm shrink-0">
+                            JD
+                        </div>
+<div class="flex flex-col min-w-0">
+<p class="text-sm font-bold text-slate-900 dark:text-white truncate">Dr. John Doe</p>
+<p class="text-[10px] text-slate-500 dark:text-slate-400 uppercase font-bold tracking-wider truncate">ADMINISTRATOR</p>
+</div>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 flex flex-col overflow-y-auto">
+<!-- Header -->
+<header class="flex flex-wrap justify-between items-center gap-4 p-8">
+    <button id="mobile-menu-button" class="lg:hidden p-2 text-slate-600 dark:text-slate-400">
+    <span class="material-symbols-outlined">menu</span>
+</button>
+<div class="flex flex-col">
+<h2 class="text-slate-900 dark:text-white text-3xl font-black tracking-tight">Tests Database</h2>
+<p class="text-slate-500 dark:text-slate-400 text-sm mt-1">Manage and update clinical laboratory test directory</p>
+</div>
+<button class="flex items-center justify-center gap-2 rounded-lg h-11 px-6 bg-primary text-white text-sm font-bold tracking-wide shadow-lg shadow-primary/20 hover:bg-primary/90 transition-all">
+<span class="material-symbols-outlined text-xl">add</span>
+<span>Add New Test</span>
+</button>
+</header>
+<!-- Summary Cards -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 px-8 mb-8">
+<div class="flex flex-col gap-2 rounded-xl p-6 border border-slate-200 dark:border-slate-800 bg-white dark:bg-background-dark shadow-sm">
+<div class="flex items-center justify-between mb-1">
+<p class="text-slate-500 dark:text-slate-400 text-sm font-medium uppercase tracking-wider">Total Tests</p>
+<span class="material-symbols-outlined text-primary text-xl">science</span>
+</div>
+<p class="text-slate-900 dark:text-white text-3xl font-bold leading-tight">1,248</p>
+<p class="text-accent text-xs font-semibold flex items-center gap-1 mt-2">
+<span class="material-symbols-outlined text-sm">trending_up</span>
+                        +12% from last month
+                    </p>
+</div>
+<div class="flex flex-col gap-2 rounded-xl p-6 border border-slate-200 dark:border-slate-800 bg-white dark:bg-background-dark shadow-sm">
+<div class="flex items-center justify-between mb-1">
+<p class="text-slate-500 dark:text-slate-400 text-sm font-medium uppercase tracking-wider">Categories</p>
+<span class="material-symbols-outlined text-primary text-xl">category</span>
+</div>
+<p class="text-slate-900 dark:text-white text-3xl font-bold leading-tight">24</p>
+<p class="text-slate-500 dark:text-slate-400 text-xs font-semibold mt-2">
+                        Active medical departments
+                    </p>
+</div>
+<div class="flex flex-col gap-2 rounded-xl p-6 border border-slate-200 dark:border-slate-800 bg-white dark:bg-background-dark shadow-sm">
+<div class="flex items-center justify-between mb-1">
+<p class="text-slate-500 dark:text-slate-400 text-sm font-medium uppercase tracking-wider">Average Price</p>
+<span class="material-symbols-outlined text-primary text-xl">payments</span>
+</div>
+<p class="text-slate-900 dark:text-white text-3xl font-bold leading-tight">$45.50</p>
+<p class="text-slate-500 dark:text-slate-400 text-xs font-semibold mt-2">
+                        Competitive market rate
+                    </p>
+</div>
+</div>
+<!-- Search and Filter Section -->
+<div class="px-8 mb-6 flex flex-col gap-4">
+<div class="flex flex-col md:flex-row gap-4">
+<div class="relative flex-1">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-slate-400">search</span>
+<input class="w-full bg-white dark:bg-slate-800 border-slate-200 dark:border-slate-700 rounded-lg pl-12 pr-4 py-3 text-slate-900 dark:text-white focus:ring-primary focus:border-primary placeholder:text-slate-400 text-sm" placeholder="Search tests by name, SKU or category..." type="text"/>
+</div>
+<div class="flex gap-3 overflow-x-auto pb-1">
+<button class="flex items-center gap-2 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-4 py-2 text-slate-600 dark:text-slate-300 text-sm font-medium hover:bg-slate-50 transition-colors shrink-0">
+<span>All Categories</span>
+<span class="material-symbols-outlined text-lg">expand_more</span>
+</button>
+<button class="flex items-center gap-2 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-4 py-2 text-slate-600 dark:text-slate-300 text-sm font-medium hover:bg-slate-50 transition-colors shrink-0">
+<span>Blood Work</span>
+<span class="material-symbols-outlined text-lg">expand_more</span>
+</button>
+<button class="flex items-center gap-2 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-4 py-2 text-slate-600 dark:text-slate-300 text-sm font-medium hover:bg-slate-50 transition-colors shrink-0">
+<span>Imaging</span>
+<span class="material-symbols-outlined text-lg">expand_more</span>
+</button>
+<button class="flex items-center gap-2 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-4 py-2 text-slate-600 dark:text-slate-300 text-sm font-medium hover:bg-slate-50 transition-colors shrink-0">
+<span>Genetics</span>
+<span class="material-symbols-outlined text-lg">expand_more</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Data Table -->
+<div class="px-8 pb-10">
+<div class="bg-white dark:bg-background-dark border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden shadow-sm">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-slate-50 dark:bg-slate-800/50 border-bottom border-slate-200 dark:border-slate-800">
+<th class="px-6 py-4 text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Test Name</th>
+<th class="px-6 py-4 text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Category</th>
+<th class="px-6 py-4 text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">SKU/Code</th>
+<th class="px-6 py-4 text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Price</th>
+<th class="px-6 py-4 text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Normal Range</th>
+<th class="px-6 py-4 text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+<tr class="hover:bg-slate-50/50 dark:hover:bg-slate-800/30 transition-colors">
+<td class="px-6 py-4">
+<span class="text-sm font-bold text-slate-900 dark:text-white">Complete Blood Count (CBC)</span>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center rounded-full bg-blue-50 dark:bg-blue-900/20 px-2 py-1 text-xs font-medium text-blue-700 dark:text-blue-300">Blood Work</span>
+</td>
+<td class="px-6 py-4">
+<span class="text-sm font-mono text-slate-500 dark:text-slate-400">CBC-101-W</span>
+</td>
+<td class="px-6 py-4">
+<span class="text-sm font-semibold text-slate-900 dark:text-white">$32.00</span>
+</td>
+<td class="px-6 py-4">
+<span class="text-sm text-slate-600 dark:text-slate-400">4.5 - 11.0 K/uL</span>
+</td>
+<td class="px-6 py-4 text-right">
+<div class="flex justify-end gap-2">
+<button class="p-1 text-slate-400 hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-lg">edit</span>
+</button>
+<button class="p-1 text-slate-400 hover:text-red-500 transition-colors">
+<span class="material-symbols-outlined text-lg">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<tr class="hover:bg-slate-50/50 dark:hover:bg-slate-800/30 transition-colors">
+<td class="px-6 py-4">
+<span class="text-sm font-bold text-slate-900 dark:text-white">Lipid Profile</span>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center rounded-full bg-blue-50 dark:bg-blue-900/20 px-2 py-1 text-xs font-medium text-blue-700 dark:text-blue-300">Blood Work</span>
+</td>
+<td class="px-6 py-4">
+<span class="text-sm font-mono text-slate-500 dark:text-slate-400">LPD-204-X</span>
+</td>
+<td class="px-6 py-4">
+<span class="text-sm font-semibold text-slate-900 dark:text-white">$45.00</span>
+</td>
+<td class="px-6 py-4">
+<span class="text-sm text-slate-600 dark:text-slate-400">&lt; 200 mg/dL</span>
+</td>
+<td class="px-6 py-4 text-right">
+<div class="flex justify-end gap-2">
+<button class="p-1 text-slate-400 hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-lg">edit</span>
+</button>
+<button class="p-1 text-slate-400 hover:text-red-500 transition-colors">
+<span class="material-symbols-outlined text-lg">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<tr class="hover:bg-slate-50/50 dark:hover:bg-slate-800/30 transition-colors">
+<td class="px-6 py-4">
+<span class="text-sm font-bold text-slate-900 dark:text-white">Vitamin D (25-OH)</span>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center rounded-full bg-purple-50 dark:bg-purple-900/20 px-2 py-1 text-xs font-medium text-purple-700 dark:text-purple-300">Hormones</span>
+</td>
+<td class="px-6 py-4">
+<span class="text-sm font-mono text-slate-500 dark:text-slate-400">VITD-302</span>
+</td>
+<td class="px-6 py-4">
+<span class="text-sm font-semibold text-slate-900 dark:text-white">$68.50</span>
+</td>
+<td class="px-6 py-4">
+<span class="text-sm text-slate-600 dark:text-slate-400">30.0 - 100.0 ng/mL</span>
+</td>
+<td class="px-6 py-4 text-right">
+<div class="flex justify-end gap-2">
+<button class="p-1 text-slate-400 hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-lg">edit</span>
+</button>
+<button class="p-1 text-slate-400 hover:text-red-500 transition-colors">
+<span class="material-symbols-outlined text-lg">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<tr class="hover:bg-slate-50/50 dark:hover:bg-slate-800/30 transition-colors">
+<td class="px-6 py-4">
+<span class="text-sm font-bold text-slate-900 dark:text-white">Chest X-Ray</span>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center rounded-full bg-orange-50 dark:bg-orange-900/20 px-2 py-1 text-xs font-medium text-orange-700 dark:text-orange-300">Imaging</span>
+</td>
+<td class="px-6 py-4">
+<span class="text-sm font-mono text-slate-500 dark:text-slate-400">XR-CH-01</span>
+</td>
+<td class="px-6 py-4">
+<span class="text-sm font-semibold text-slate-900 dark:text-white">$120.00</span>
+</td>
+<td class="px-6 py-4">
+<span class="text-sm text-slate-600 dark:text-slate-400">N/A</span>
+</td>
+<td class="px-6 py-4 text-right">
+<div class="flex justify-end gap-2">
+<button class="p-1 text-slate-400 hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-lg">edit</span>
+</button>
+<button class="p-1 text-slate-400 hover:text-red-500 transition-colors">
+<span class="material-symbols-outlined text-lg">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<tr class="hover:bg-slate-50/50 dark:hover:bg-slate-800/30 transition-colors">
+<td class="px-6 py-4">
+<span class="text-sm font-bold text-slate-900 dark:text-white">HbA1c (Glycated Hemoglobin)</span>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center rounded-full bg-emerald-50 dark:bg-emerald-900/20 px-2 py-1 text-xs font-medium text-emerald-700 dark:text-emerald-300">Diabetes</span>
+</td>
+<td class="px-6 py-4">
+<span class="text-sm font-mono text-slate-500 dark:text-slate-400">HBA-100</span>
+</td>
+<td class="px-6 py-4">
+<span class="text-sm font-semibold text-slate-900 dark:text-white">$24.00</span>
+</td>
+<td class="px-6 py-4">
+<span class="text-sm text-slate-600 dark:text-slate-400">4.0 - 5.6 %</span>
+</td>
+<td class="px-6 py-4 text-right">
+<div class="flex justify-end gap-2">
+<button class="p-1 text-slate-400 hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-lg">edit</span>
+</button>
+<button class="p-1 text-slate-400 hover:text-red-500 transition-colors">
+<span class="material-symbols-outlined text-lg">delete</span>
+</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+<!-- Pagination -->
+<div class="px-6 py-4 flex items-center justify-between border-t border-slate-100 dark:divide-slate-800 bg-slate-50/50 dark:bg-slate-800/20">
+<span class="text-sm text-slate-500 dark:text-slate-400">Showing 1-5 of 1,248 tests</span>
+<div class="flex gap-2">
+<button class="p-2 border border-slate-200 dark:border-slate-700 rounded-lg hover:bg-white dark:hover:bg-slate-800 text-slate-500 disabled:opacity-50" disabled="">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<button class="p-2 border border-slate-200 dark:border-slate-700 rounded-lg bg-white dark:bg-slate-800 text-primary font-bold px-4">1</button>
+<button class="p-2 border border-slate-200 dark:border-slate-700 rounded-lg hover:bg-white dark:hover:bg-slate-800 text-slate-500 px-4">2</button>
+<button class="p-2 border border-slate-200 dark:border-slate-700 rounded-lg hover:bg-white dark:hover:bg-slate-800 text-slate-500 px-4">3</button>
+<button class="p-2 border border-slate-200 dark:border-slate-700 rounded-lg hover:bg-white dark:hover:bg-slate-800 text-slate-500">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>
